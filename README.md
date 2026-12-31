@@ -7,6 +7,8 @@ i izabereš više porodica za instalaciju.
 
 [Instalacija](#instalacija-na-arch-linuxu) · [Korišćenje](#korišćenje) · [Plan razvoja](TODO.md)
 
+![Instalirani fontovi sa primerima teksta](docs/installed.png)
+
 ## Instalacija na Arch Linuxu
 
 Ako već imaš paket za x86_64, u direktorijumu sa paketom pokreni

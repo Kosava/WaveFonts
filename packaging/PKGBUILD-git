@@ -33,4 +33,5 @@ build() {
 
 package() {
   DESTDIR="$pkgdir" cmake --install build
+  mv "$pkgdir/usr/share/licenses/$_pkgname" "$pkgdir/usr/share/licenses/$pkgname"
 }
