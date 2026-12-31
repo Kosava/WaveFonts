@@ -6,6 +6,7 @@ import QtQuick.Layouts
 Rectangle {
     id: card
     required property string fontId
+    required property var entry
     required property string family
     required property string category
     required property string license
@@ -83,6 +84,7 @@ Rectangle {
                 fg: Theme.accent
                 bgColor: Theme.accentSoft
             }
+            LibraryActions { entry: card.entry }
         }
 
         Item { Layout.fillHeight: true }

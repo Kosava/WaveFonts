@@ -10,3 +10,7 @@ Badge 1.0 Badge.qml
 InstalledPage 1.0 InstalledPage.qml
 StatusBar 1.0 StatusBar.qml
 SelectionBar 1.0 SelectionBar.qml
+singleton Library 1.0 Library.qml
+LibraryActions 1.0 LibraryActions.qml
+ComparePage 1.0 ComparePage.qml
+SystemPage 1.0 SystemPage.qml

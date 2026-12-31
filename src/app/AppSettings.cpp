@@ -5,6 +5,7 @@
 AppSettings::AppSettings(QObject *parent)
     : QObject(parent)
 {
+    m_favorites = m_s.value(QStringLiteral("library/favorites")).toStringList();
     m_dark = m_s.value(QStringLiteral("ui/darkTheme"), true).toBool();
     m_text = m_s.value(QStringLiteral("preview/text"),
                        QStringLiteral("Ljubazni fenjerdžija čađavog lica hoće da mi pokaže štos."))
@@ -38,4 +39,13 @@ void AppSettings::setPreviewSize(int s)
     m_size = s;
     m_s.setValue(QStringLiteral("preview/size"), s);
     emit previewSizeChanged();
+}
+
+void AppSettings::setFavorites(const QStringList &ids)
+{
+    if (ids == m_favorites)
+        return;
+    m_favorites = ids;
+    m_s.setValue(QStringLiteral("library/favorites"), ids);
+    emit favoritesChanged();
 }

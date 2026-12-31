@@ -9,7 +9,9 @@ Rectangle {
 
     readonly property var pages: [
         { title: "Discover",  icon: "◎" },
-        { title: "Installed", icon: "▤" }
+        { title: "Installed", icon: "▤" },
+        { title: "Sistemski", icon: "Aa" },
+        { title: "Poređenje (" + Library.items.length + ")", icon: "⇄" }
     ]
 
     ColumnLayout {

@@ -1,4 +1,4 @@
-# WaveFonts 0.3.2
+# WaveFonts 0.4.0
 
 WaveFonts je Qt 6 aplikacija za pregled i instalaciju fontova na Linuxu.
 U katalogu Fontsource možeš da isprobaš svoj tekst u različitim veličinama
@@ -7,14 +7,14 @@ i izabereš više porodica za instalaciju.
 
 [Instalacija](#instalacija-na-arch-linuxu) · [Korišćenje](#korišćenje) · [Plan razvoja](TODO.md)
 
-![Instalirani fontovi sa primerima teksta](docs/installed.png)
+![Poređenje četiri porodice](docs/compare.png)
 
 ## Instalacija na Arch Linuxu
 
 Ako već imaš paket za x86_64, u direktorijumu sa paketom pokreni
 
 ```sh
-sudo pacman -U ./wavefonts-0.3.2-1-x86_64.pkg.tar.zst
+sudo pacman -U ./wavefonts-0.4.0-1-x86_64.pkg.tar.zst
 ```
 
 Pokreni **WaveFonts** iz menija aplikacija ili komandom `wavefonts`.
@@ -27,10 +27,17 @@ Pokreni **WaveFonts** iz menija aplikacija ili komandom `wavefonts`.
 4. Klikni **Instaliraj** za jednu porodicu. Za više porodica vrati se tasterom `Esc`, označi prvu pomoću `Ctrl + klik`, zatim klikni ostale i izaberi **Instaliraj označene**.
 5. U prikazu **Installed** možeš da otvoriš folder ili ukloniš porodice instalirane preko WaveFonts-a.
 
+### Omiljeni i poređenje
+
+- Klik na **☆** pamti porodicu. Uključi **Omiljeni** u katalogu ili na stranici **Sistemski** da suziš prikaz. Izbor se čuva i kada zatvoriš program.
+- Stranica **Sistemski** prikazuje porodice koje Qt vidi na računaru. Pretraga i pregled rade bez interneta. Uklanjanje fontova ostaje ograničeno na stranicu **Installed**.
+- Klik na **⇄** dodaje porodicu u **Poređenje**. Možeš da kombinuješ najviše četiri porodice iz oba izvora. Tekst, veličina i težina menjaju se za sve kartice zajedno. Ako kataloški font nema traženu težinu, na kartici piše najbliža dostupna vrednost.
+- Klik na **×** uklanja jednu karticu. **Očisti** prazni izbor za poređenje i ne menja omiljene fontove.
+
 ## Pokretanje iz izvornog koda
 
 ```sh
-git clone https://github.com/Kosava/WaveFonts.git
+git clone --branch develop https://github.com/Kosava/WaveFonts.git
 cd WaveFonts
 ```
 
@@ -51,7 +58,7 @@ ctest --test-dir build --output-on-failure
 
 Za lokalni Arch paket koristi `cd packaging && makepkg -si`.
 PKGBUILD-git prati GitHub granu. PKGBUILD.github je predložak za izdanje
-i zahteva objavljen tag v0.3.2 i ažuriranje kontrolne sume pomoću updpkgsums.
+i zahteva objavljen tag v0.4.0 i ažuriranje kontrolne sume pomoću updpkgsums.
 
 ## Fontovi i oporavak
 

@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.21)
-project(WaveFonts VERSION 0.3.2 LANGUAGES CXX)
+project(WaveFonts VERSION 0.4.0 LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -51,6 +51,10 @@ qt_add_resources(wavefonts "qml_resources"
         qml/Theme.qml
         qml/Preview.qml
         qml/Main.qml
+        qml/Library.qml
+        qml/LibraryActions.qml
+        qml/ComparePage.qml
+        qml/SystemPage.qml
         qml/Sidebar.qml
         qml/DiscoverPage.qml
         qml/FontCard.qml

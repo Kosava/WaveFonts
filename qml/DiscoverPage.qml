@@ -95,6 +95,17 @@ Item {
                     Layout.bottomMargin: 3
                 }
                 Item { Layout.fillWidth: true }
+                CheckBox {
+                    id: favorites
+                    text: "Omiljeni"
+                    onCheckedChanged: fontProxy.filterFavorites(checked, appSettings.favorites)
+                    Connections {
+                        target: appSettings
+                        function onFavoritesChanged() {
+                            if (favorites.checked) fontProxy.filterFavorites(true, appSettings.favorites)
+                        }
+                    }
+                }
                 BusyIndicator {
                     running: catalog.loading
                     visible: running
@@ -161,6 +172,7 @@ Item {
                         categoryBox.currentIndex = 0
                         scriptBox.currentIndex = 0
                         varBox.checked = false
+                        favorites.checked = false
                         fontProxy.resetFilters()
                     }
                 }
@@ -217,6 +229,7 @@ Item {
                             subsets: subsets,
                             previewSubsets: previewSubsets,
                             cardWeight: cardWeight,
+                            cardStyle: cardStyle,
                             isVariable: isVariable
                         })
 
@@ -227,6 +240,7 @@ Item {
                             anchors.fill: parent
                             anchors.margins: 6
                             fontId: cell.fontId
+                            entry: cell.fontData
                             family: cell.family
                             category: page.categoryLabel(cell.category)
                             license: cell.license

@@ -82,6 +82,8 @@ void FontFilterProxy::applyFilters()
 bool FontFilterProxy::filterAcceptsRow(int sourceRow, const QModelIndex &sourceParent) const
 {
     const QModelIndex idx = sourceModel()->index(sourceRow, 0, sourceParent);
+    if (m_onlyFavorites && !m_favorites.contains(idx.data(FontCatalogModel::IdRole).toString()))
+        return false;
 
     if (!m_search.isEmpty()) {
         const QString family = idx.data(FontCatalogModel::FamilyRole).toString();
@@ -108,4 +110,12 @@ bool FontFilterProxy::filterAcceptsRow(int sourceRow, const QModelIndex &sourceP
     }
 
     return true;
+}
+
+void FontFilterProxy::filterFavorites(bool enabled, const QStringList &ids)
+{
+    beginFilters();
+    m_onlyFavorites = enabled;
+    m_favorites = QSet<QString>(ids.begin(), ids.end());
+    applyFilters();
 }

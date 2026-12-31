@@ -7,6 +7,7 @@
 class AppSettings : public QObject
 {
     Q_OBJECT
+    Q_PROPERTY(QStringList favorites READ favorites WRITE setFavorites NOTIFY favoritesChanged)
     Q_PROPERTY(bool darkTheme READ darkTheme WRITE setDarkTheme NOTIFY darkThemeChanged)
     Q_PROPERTY(QString previewText READ previewText WRITE setPreviewText NOTIFY previewTextChanged)
     Q_PROPERTY(int previewSize READ previewSize WRITE setPreviewSize NOTIFY previewSizeChanged)
@@ -14,6 +15,8 @@ class AppSettings : public QObject
 public:
     explicit AppSettings(QObject *parent = nullptr);
 
+    QStringList favorites() const { return m_favorites; }
+    void setFavorites(const QStringList &ids);
     bool darkTheme() const { return m_dark; }
     void setDarkTheme(bool v);
 
@@ -24,12 +27,14 @@ public:
     void setPreviewSize(int s);
 
 signals:
+    void favoritesChanged();
     void darkThemeChanged();
     void previewTextChanged();
     void previewSizeChanged();
 
 private:
     QSettings m_s;
+    QStringList m_favorites;
     bool m_dark = true;
     QString m_text;
     int m_size = 36;

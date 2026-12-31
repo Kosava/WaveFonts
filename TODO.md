@@ -1,11 +1,11 @@
 # Plan razvoja za WaveFonts
 
-## Pre objave izdanja 0.3.2
+## Pre objave izdanja 0.4.0
 
 - [ ] Proveriti preuzimanje kataloga, prikaz i instalaciju Google fonta preko mreže. Potvrditi da ga druga aplikacija vidi i da nestaje posle uklanjanja.
 - [ ] Prekinuti vezu tokom grupne instalacije. Proveriti poruku o grešci, ponovni pokušaj i stanje već instaliranih porodica.
 - [ ] Proveriti Arch paket u čistom sistemu, uključujući pokretanje iz menija i uklanjanje paketa.
-- [ ] Napraviti tag `v0.3.2`, proveriti arhivu izvornog koda i zameniti `SKIP` stvarnom SHA-256 sumom u `packaging/PKGBUILD.github`.
+- [ ] Napraviti tag `v0.4.0`, proveriti arhivu izvornog koda i zameniti `SKIP` stvarnom SHA-256 sumom u `packaging/PKGBUILD.github`.
 - [ ] Uz GitHub izdanje priložiti provereni paket za x86_64, kontrolnu sumu i beleške o izmenama.
 
 ## Pouzdanost i testovi
@@ -17,8 +17,8 @@
 
 ## Predlozi za naredne verzije
 
-- [ ] Čuvanje omiljenih fontova i kolekcija.
-- [ ] Poređenje više porodica na istom tekstu i veličini.
+- [ ] Organizovanje omiljenih fontova u kolekcije.
+- [ ] Izvoz i ponovno otvaranje izbora za poređenje.
 - [ ] Prevod interfejsa na engleski.
 - [ ] Izvoz probnog teksta u PNG ili PDF.
 

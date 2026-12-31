@@ -1,5 +1,6 @@
 #pragma once
 
+#include <QSet>
 #include <QSortFilterProxyModel>
 
 // Pretraga + filteri za Discover stranicu
@@ -38,6 +39,7 @@ public:
 
     int count() const { return rowCount(); }
 
+    Q_INVOKABLE void filterFavorites(bool enabled, const QStringList &ids);
     Q_INVOKABLE void resetFilters();
 
 signals:
@@ -51,6 +53,8 @@ private:
     void beginFilters();
     void applyFilters();
 
+    QSet<QString> m_favorites;
+    bool m_onlyFavorites = false;
     QString m_search;
     QString m_category;
     int m_script = AllScripts;

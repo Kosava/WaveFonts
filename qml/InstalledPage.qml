@@ -3,7 +3,6 @@ import QtQuick.Controls
 import QtQuick.Layouts
 
 // Fontovi koje je instalirao WaveFonts (~/.local/share/fonts/WaveFonts).
-// Svi sistemski fontovi preko fontconfig-a stižu u fazi 4.
 Item {
     id: page
     property string pendingRemove: ""

@@ -1,6 +1,6 @@
 # Maintainer: Alen
 pkgname=wavefonts
-pkgver=0.3.2
+pkgver=0.4.0
 pkgrel=1
 pkgdesc="Font manager i downloader za Linux (Fontsource katalog, pregled, provera srpske latinice/ćirilice)"
 arch=('x86_64' 'aarch64')

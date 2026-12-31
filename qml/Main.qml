@@ -58,6 +58,8 @@ ApplicationWindow {
 
             DiscoverPage {}
             InstalledPage {}
+            SystemPage {}
+            ComparePage {}
         }
     }
 
