@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Name=WaveFonts
+GenericName=Font Manager
+GenericName[sr]=Menadžer fontova
+Comment=Browse, preview and install fonts
+Comment[sr]=Pregled, proba i instalacija fontova
+Exec=wavefonts
+Icon=wavefonts
+Terminal=false
+Categories=Qt;Graphics;
+Keywords=font;fonts;typography;google fonts;fontsource;
+StartupWMClass=wavefonts

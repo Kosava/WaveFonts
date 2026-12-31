@@ -1,0 +1,24 @@
+# Maintainer: Alen
+pkgname=wavefonts
+pkgver=0.3.2
+pkgrel=1
+pkgdesc="Font manager i downloader za Linux (Fontsource katalog, pregled, provera srpske latinice/ćirilice)"
+arch=('x86_64' 'aarch64')
+url="https://github.com/Kosava/WaveFonts"
+license=('MIT')
+depends=('fontconfig' 'qt6-base' 'qt6-declarative' 'qt6-svg' 'hicolor-icon-theme')
+makedepends=('cmake')
+source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
+sha256sums=('SKIP')   # posle objave taga: updpkgsums
+
+build() {
+  cmake -B build -S "WaveFonts-$pkgver" \
+    -DCMAKE_BUILD_TYPE=None \
+    -DCMAKE_INSTALL_PREFIX=/usr \
+    -DBUILD_TESTING=OFF -Wno-dev
+  cmake --build build
+}
+
+package() {
+  DESTDIR="$pkgdir" cmake --install build
+}

@@ -1,0 +1,36 @@
+# Maintainer: Alen
+pkgname=wavefonts-git
+_pkgname=wavefonts
+pkgver=0.3.2.r0.g0000000
+pkgrel=1
+pkgdesc="Font manager i downloader za Linux (Fontsource katalog, pregled, provera srpske latinice/ćirilice) – git verzija"
+arch=('x86_64' 'aarch64')
+url="https://github.com/Kosava/WaveFonts"
+license=('MIT')
+depends=('fontconfig' 'qt6-base' 'qt6-declarative' 'qt6-svg' 'hicolor-icon-theme')
+makedepends=('cmake' 'git')
+provides=("$_pkgname")
+conflicts=("$_pkgname")
+source=("$_pkgname::git+$url.git")
+sha256sums=('SKIP')
+
+pkgver() {
+  cd "$_pkgname"
+  if git describe --tags >/dev/null 2>&1; then
+    git describe --long --tags --abbrev=7 | sed 's/^v//;s/\([^-]*-g\)/r\1/;s/-/./g'
+  else
+    printf "0.3.2.r%s.g%s" "$(git rev-list --count HEAD)" "$(git rev-parse --short=7 HEAD)"
+  fi
+}
+
+build() {
+  cmake -B build -S "$_pkgname" \
+    -DCMAKE_BUILD_TYPE=None \
+    -DCMAKE_INSTALL_PREFIX=/usr \
+    -DBUILD_TESTING=OFF -Wno-dev
+  cmake --build build
+}
+
+package() {
+  DESTDIR="$pkgdir" cmake --install build
+}
